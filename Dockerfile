@@ -7,8 +7,8 @@ WORKDIR /app
 # Copy the application code
 COPY . .
 
-# Build the application (requires Maven or Gradle)
-RUN ./mvnw clean package -DskipTests
+# Give execution permissions to Maven Wrapper and build the application
+RUN chmod +x mvnw && ./mvnw clean package -DskipTests
 
 # Stage 2: Run the application
 FROM eclipse-temurin:25-jre
