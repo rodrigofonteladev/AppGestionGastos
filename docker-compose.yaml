@@ -1,0 +1,9 @@
+services:
+  gestion-gastos:
+    image: app-gestion-gastos:1.0
+    container_name: container-app-gestion-gastos
+    ports:
+      - "9091:8080"
+    env_file:
+      - .env
+    restart: unless-stopped
